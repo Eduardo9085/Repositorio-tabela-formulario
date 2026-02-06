@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!-- Define o documento como HTML5 -->
+
+<html lang="pt-br">
+<!-- Define o idioma da página -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Permite acentos e caracteres especiais -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Garante responsividade em celulares -->
+
+  <title>TabeladoDudao</title>
+  <!-- Título da aba do navegador -->
+
+  <style>
+    /* Remove margens e paddings padrões */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* Facilita cálculo de tamanho */
+    }
+
+    /* Faz html e body ocuparem toda a tela */
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Grid principal da página */
+    body {
+      display: grid; /* Ativa CSS Grid */
+      grid-template-columns: 30% 70%; /* Duas colunas */
+      grid-template-rows: 40% 60%; /* Duas linhas */
+      width: 100vw; /* Largura total */
+      height: 100vh; /* Altura total */
+      font-family: Arial, sans-serif; /* Fonte padrão */
+    }
+
+    /* Imagem superior esquerda */
+    .celula1 {
+      background: url("MaxF1.jpg") center / cover no-repeat; /* Imagem de fundo */
+      aspect-ratio: 1 / 1; /* Mantém formato quadrado */
+    }
+
+    /* Vídeo superior direito */
+    .celula2 video {
+      width: 100%; /* Ocupa largura total */
+      height: 100%; /* Ocupa altura total */
+      object-fit: fill; /* Ajusta o vídeo */
+      display: block; /* Remove espaços extras */
+    }
+
+    /* Menu lateral */
+    .celula3 {
+      background: #222; /* Cor de fundo escura */
+      padding: 20px; /* Espaçamento interno */
+      display: flex; /* Layout flexível */
+      flex-direction: column; /* Itens em coluna */
+      gap: 10px; /* Espaço entre botões */
+    }
+
+    /* Botões do menu */
+    .celula3 label {
+      padding: 15px; /* Espaçamento interno */
+      background: #4caf50; /* Verde */
+      color: #fff; /* Texto branco */
+      cursor: pointer; /* Cursor de clique */
+      text-align: center; /* Texto centralizado */
+    }
+
+    /* Efeito hover nos botões */
+    .celula3 label:hover {
+      background: #43a047; /* Verde mais escuro */
+    }
+
+    /* Área principal de conteúdo */
+    .celula4 {
+      background: #f2f2f2; /* Fundo claro */
+      padding: 20px; /* Espaçamento interno */
+      position: relative; /* Base para elementos internos */
+    }
+
+    /* Conteúdos começam escondidos */
+    .conteudo {
+      display: none; /* Oculta */
+      width: 100%; /* Largura total */
+      height: 100%; /* Altura total */
+    }
+
+    /* Exibe conteúdo conforme rádio selecionado */
+    #btn1:checked ~ .celula4 .info1,
+    #btn2:checked ~ .celula4 .info2,
+    #btn3:checked ~ .celula4 .info3,
+    #btn4:checked ~ .celula4 .info4,
+    #btn5:checked ~ .celula4 .info5 {
+      display: block; /* Mostra o conteúdo */
+    }
+
+    /* Estilo do formulário */
+    .formulario {
+      width: 100%;
+      height: 100%;
+      background: #fff; /* Fundo branco */
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px; /* Espaço entre campos */
+    }
+
+    /* Título do formulário */
+    .formulario h2 {
+      text-align: center;
+    }
+
+    /* Labels do formulário */
+    .formulario label {
+      font-weight: bold;
+    }
+
+    /* Campos de entrada */
+    .formulario input,
+    .formulario select {
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    /* Botão salvar */
+    .formulario button {
+      padding: 12px;
+      background: #4caf50;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+    }
+
+    /* Hover do botão */
+    .formulario button:hover {
+      background: #43a047;
+    }
+
+    /* Mensagem de sucesso */
+    .sucesso {
+      display: none; /* Oculta inicialmente */
+      height: 100%;
+      background: #fff;
+      color: green;
+      font-size: 1.6rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Radios invisíveis para controle -->
+  <input type="radio" name="info" id="btn1" checked hidden>
+  <input type="radio" name="info" id="btn2" hidden>
+  <input type="radio" name="info" id="btn3" hidden>
+  <input type="radio" name="info" id="btn4" hidden>
+  <input type="radio" name="info" id="btn5" hidden>
+
+  <!-- Imagem -->
+  <div class="celula1"></div>
+
+  <!-- Vídeo -->
+  <div class="celula2">
+    <video src="F1.mp4" autoplay muted loop playsinline></video>
+  </div>
+
+  <!-- Menu -->
+  <div class="celula3">
+    <label for="btn1">Audi</label>
+    <label for="btn2">Mercedes</label>
+    <label for="btn3">Ferrari</label>
+    <label for="btn4">Red Bull</label>
+    <label for="btn5">Formulário</label>
+  </div>
+
+  <!-- Conteúdo dinâmico -->
+  <div class="celula4">
+
+    <!-- Audi -->
+    <div class="conteudo info1">
+      <iframe src="https://pt.wikipedia.org/wiki/Audi_F1_Team" width="100%" height="100%"></iframe>
+    </div>
+
+    <!-- Mercedes -->
+    <div class="conteudo info2">
+      <iframe src="https://pt.wikipedia.org/wiki/Mercedes-Benz_na_F%C3%B3rmula_1" width="100%" height="100%"></iframe>
+    </div>
+
+    <!-- Ferrari -->
+    <div class="conteudo info3">
+      <iframe src="https://pt.wikipedia.org/wiki/Scuderia_Ferrari" width="100%" height="100%"></iframe>
+    </div>
+
+    <!-- Red Bull -->
+    <div class="conteudo info4">
+      <iframe src="https://pt.wikipedia.org/wiki/Red_Bull_Racing" width="100%" height="100%"></iframe>
+    </div>
+
+    <!-- Formulário -->
+    <div class="conteudo info5">
+
+      <form class="formulario" id="formularioF1">
+        <h2>Formulário F1</h2>
+
+        <label>Nome</label>
+        <input type="text" id="nome" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Equipe favorita</label>
+        <select id="equipe" required>
+          <option value="">Selecione</option>
+          <option>Audi</option>
+          <option>Mercedes</option>
+          <option>Ferrari</option>
+          <option>Red Bull</option>
+        </select>
+
+        <button type="submit">Salvar</button>
+      </form>
+
+      <!-- Mensagem de sucesso -->
+      <div class="sucesso" id="mensagemSucesso">
+        Cadastro salvo! <br> Obrigado
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Captura o formulário
+    document.getElementById("formularioF1").addEventListener("submit", function(e) {
+
+      e.preventDefault(); // Evita reload da página
+
+      // Captura os valores
+      const nome = document.getElementById("nome").value;
+      const email = document.getElementById("email").value;
+      const equipe = document.getElementById("equipe").value;
+
+      // Cria o conteúdo CSV
+      let csv = "Nome,Email,Equipe\n";
+      csv += `${nome},${email},${equipe}`;
+
+      // Cria o arquivo CSV
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      // Cria download automático
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "formulario_f1.csv";
+      a.click();
+
+      // Esconde o formulário
+      this.style.display = "none";
+
+      // Mostra mensagem
+      const mensagem = document.getElementById("mensagemSucesso");
+      mensagem.style.display = "flex";
+
+      // Retorna após 4 segundos
+      setTimeout(() => {
+        mensagem.style.display = "none";
+        this.reset(); // Limpa campos
+        this.style.display = "flex";
+      }, 4000);
+    });
+  </script>
+
+</body>
+</html>
